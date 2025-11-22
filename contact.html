@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InspireMe - Contact</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== Contact Section ===== */
+    .contact-section {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #009688, #00796b, #26a69a, #004d40);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .contact-section h2 {
+      font-size: 42px;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #00e5ff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    form {
+      background-color: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      padding: 35px 45px;
+      border-radius: 18px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      transition: all 0.3s;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #e0f7fa;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      background: rgba(255,255,255,0.3);
+    }
+
+    input[type="submit"] {
+      background-color: #ff5722;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #e64a19;
+      transform: scale(1.05);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .logo span {
+      color: #00e5ff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #00e5ff;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+      background: #111;
+    }
+
+    /* Back to Top */
+    #topBtn {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      display: none;
+      background: #00e5ff;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s;
+    }
+
+    #topBtn:hover {
+      transform: scale(1.1);
+      background: #00b8d4;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .contact-section h2 {
+        font-size: 32px;
+      }
+
+      form {
+        padding: 25px 30px;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2 class="logo">Inspire<span>Me</span></h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="quotes.html">Quotes</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <input type="submit" value="Send Message" />
+    </form>
+  </section>
+
+  <footer>
+    © <span id="year"></span> InspireMe. All rights reserved.
+  </footer>
+
+  <button onclick="topFunction()" id="topBtn" title="Go to top">⬆️</button>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Back to top button
+    const topBtn = document.getElementById("topBtn");
+    window.onscroll = function () {
+      topBtn.style.display = (document.documentElement.scrollTop > 100) ? "block" : "none";
+    };
+    function topFunction() {
+      document.documentElement.scrollTop = 0;
+    }
+
+    // Fade-in form on scroll
+    const contactForm = document.querySelector('.contact-section form');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, { threshold: 0.2 });
+    observer.observe(contactForm);
+  </script>
+</body>
+</html>

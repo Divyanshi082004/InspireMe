@@ -1,0 +1,257 @@
+/* Reset & Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body, html {
+  height: 100%;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background: #111;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(120deg, #f44336, #ff7961, #f44336);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  height: 100vh;
+  position: relative;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Dark overlay with subtle transparency */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%; width: 100%;
+  background-color: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+/* Navbar */
+nav {
+  position: fixed; /* so it stays on top but doesn't block content */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10; /* highest layer */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  border-radius: 0 0 12px 12px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.logo span {
+  color: #ffeb3b;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+}
+
+nav ul li {
+  margin: 0 20px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 18px;
+  position: relative;
+  transition: color 0.3s, transform 0.3s;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #ffeb3b;
+  left: 0;
+  bottom: -5px;
+  transition: width 0.3s;
+}
+
+nav ul li a:hover {
+  color: #ffeb3b;
+  transform: translateY(-2px);
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* Hero Content */
+.content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  padding: 20px;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.content h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.content p {
+  font-size: 24px;
+  color: #f1f1f1;
+  font-weight: 500;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.6);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+/* Quote Button */
+#new-quote {
+  padding: 12px 28px;
+  font-size: 18px;
+  background: #ffeb3b;
+  color: #f44336;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  transition: all 0.3s;
+}
+
+#new-quote:hover {
+  transform: scale(1.1) rotate(-1deg);
+  background: #fff176;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+/* Floating Shapes */
+.hero .shapes span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  animation: float 8s linear infinite;
+}
+
+.hero .shapes span:nth-child(1) { width: 20px; height: 20px; left: 10%; animation-duration: 6s; }
+.hero .shapes span:nth-child(2) { width: 25px; height: 25px; left: 30%; animation-duration: 7s; }
+.hero .shapes span:nth-child(3) { width: 15px; height: 15px; left: 50%; animation-duration: 5s; }
+.hero .shapes span:nth-child(4) { width: 22px; height: 22px; left: 70%; animation-duration: 8s; }
+.hero .shapes span:nth-child(5) { width: 18px; height: 18px; left: 90%; animation-duration: 6s; }
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+  50% { transform: translateY(-250px) rotate(180deg); opacity: 0.3; }
+  100% { transform: translateY(0) rotate(360deg); opacity: 0.6; }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translate(-50%, -60%); }
+  100% { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+@keyframes fadeIn {
+  0% {opacity: 0;}
+  100% {opacity: 1;}
+}
+
+@keyframes glow {
+  0% { text-shadow: 2px 2px 10px rgba(255,235,59,0.5); }
+  100% { text-shadow: 2px 2px 20px rgba(255,235,59,1); }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+  background: #111;
+}
+
+/* Back to Top Button */
+#topBtn {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: none;
+  background: #ffeb3b;
+  color: #f44336;
+  border: none;
+  border-radius: 50%;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: all 0.3s;
+}
+
+#topBtn:hover {
+  background: #fff176;
+  transform: scale(1.1) rotate(-2deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    padding: 20px 30px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .content h1 {
+    font-size: 32px;
+  }
+
+  .content p {
+    font-size: 18px;
+  }
+
+  #new-quote {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+}
+
+/* Animated gradient background for hero */
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.hero {
+  background: linear-gradient(120deg, #f44336, #ff7961, #ffccbc, #f44336);
+  background-size: 400% 400%;
+  animation: gradientBG 20s ease infinite;
+}

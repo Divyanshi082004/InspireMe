@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InspireMe - About</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ========== About Section ========== */
+    .about-section {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #3f51b5, #673ab7, #2196f3, #9c27b0);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .about-section h2 {
+      font-size: 42px;
+      margin-bottom: 30px;
+      color: #00e5ff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .about-section p {
+      max-width: 800px;
+      font-size: 20px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      background-color: rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    /* Testimonials / Quotes */
+    .quote-box {
+      max-width: 700px;
+      margin: 15px auto;
+      background-color: rgba(255,255,255,0.15);
+      padding: 20px 25px;
+      border-radius: 16px;
+      font-size: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+      color: #fff;
+    }
+
+    .quote-box::before {
+      content: "❝";
+      font-size: 30px;
+      color: #00e5ff;
+      margin-right: 8px;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .logo span {
+      color: #00e5ff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 18px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #00e5ff;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+      background: #111;
+    }
+
+    /* Back to Top */
+    #topBtn {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      display: none;
+      background: #00e5ff;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s;
+    }
+
+    #topBtn:hover {
+      transform: scale(1.1);
+      background: #00b8d4;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .about-section h2 {
+        font-size: 32px;
+      }
+
+      .about-section p,
+      .quote-box {
+        font-size: 18px;
+        padding: 18px;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2 class="logo">Inspire<span>Me</span></h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="quotes.html">Quotes</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="about-section">
+    <h2>About InspireMe</h2>
+    <p>Welcome to <strong>InspireMe</strong> – your daily dose of motivation and positivity! Our mission is to uplift your spirit, inspire your heart, and push you to be the best version of yourself.</p>
+    <p>Whether you're going through a tough day, looking for a spark of encouragement, or simply want to start your morning with positivity, InspireMe is here for you – every day, every step.</p>
+    <p>Let's spread positivity, one quote at a time.</p>
+
+    <h2 style="margin-top: 40px;">What Our Users Say</h2>
+    <div class="quote-box">"This site gives me the strength to keep going. Thank you InspireMe!" – Ananya</div>
+    <div class="quote-box">"Every morning I visit InspireMe before I start my workday!" – Raj</div>
+    <div class="quote-box">"Beautiful design and powerful words!" – Priya</div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> InspireMe. All rights reserved.
+  </footer>
+
+  <button onclick="topFunction()" id="topBtn" title="Go to top">⬆️</button>
+
+  <script>
+    // Update footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Back to top button
+    const topBtn = document.getElementById("topBtn");
+    window.onscroll = function () {
+      topBtn.style.display = (document.documentElement.scrollTop > 100) ? "block" : "none";
+    };
+    function topFunction() {
+      document.documentElement.scrollTop = 0;
+    }
+
+    // Fade-in paragraphs and quotes on scroll
+    const fadeElements = document.querySelectorAll('.about-section p, .quote-box');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    fadeElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

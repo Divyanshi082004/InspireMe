@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InspireMe - Home</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* ===== Global Styles ===== */
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+      background: linear-gradient(-45deg, #f44336, #e91e63, #ff7961, #ff5252);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: #fff;
+      height: 100%;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+
+    /* ===== Navigation ===== */
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+      background: rgba(0,0,0,0.2);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo { font-size: 32px; font-weight: bold; }
+    .logo span { color: #ffeb3b; }
+
+    nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+    nav ul li { margin: 0 15px; }
+    nav ul li a { text-decoration: none; color: #fff; font-size: 18px; transition: 0.3s; }
+    nav ul li a:hover { color: #ffeb3b; transform: translateY(-2px); }
+
+    /* ===== Hero Content ===== */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center; /* center everything */
+      min-height: 100vh;
+      padding-top: 100px; /* leave space for fixed nav */
+    }
+
+    .content h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    }
+
+    .content span { color: #ffeb3b; }
+
+    #quote {
+      font-size: 24px;
+      font-style: italic;
+      margin: 15px 0;
+      max-width: 700px;
+      line-height: 1.5;
+    }
+
+    #author {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    #new-quote {
+      margin-top: 20px; 
+      padding: 12px 28px; 
+      font-size: 18px; 
+      background-color: #ffeb3b; 
+      color: #222; 
+      border: none; 
+      border-radius: 30px; 
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    #new-quote:hover { transform: scale(1.1); background-color: #ffd600; }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      color: #fff;
+    }
+
+    /* ===== Back to Top Button ===== */
+    #topBtn {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      display: none;
+      background: #ffeb3b;
+      color: #222;
+      border: none;
+      border-radius: 50%;
+      padding: 12px 16px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s;
+    }
+    #topBtn:hover { background: #ffd600; transform: scale(1.1); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .content h1 { font-size: 32px; }
+      #quote { font-size: 20px; max-width: 90%; }
+      #author { font-size: 18px; }
+      nav { flex-direction: column; gap: 10px; padding: 15px 20px; }
+      nav ul { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero">
+    <!-- Navigation -->
+    <nav>
+      <h2 class="logo">Inspire<span>Me</span></h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quotes.html">Quotes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Content -->
+    <div class="content">
+      <h1>Welcome to <span>InspireMe</span></h1>
+      <p id="quote">Loading today's quote...</p>
+      <p id="author"></p>
+      <button id="new-quote"><i class="fas fa-sync-alt"></i> Get New Quote</button>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button onclick="topFunction()" id="topBtn" title="Go to top">⬆️</button>
+
+  <!-- Footer -->
+  <footer>
+    © <span id="year"></span> InspireMe. All rights reserved.
+  </footer>
+
+  <!-- Scripts -->
+ <script src="script.js"></script>
+
+</body>
+</html>

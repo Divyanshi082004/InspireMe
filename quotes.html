@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InspireMe - Quotes</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ================= Global ================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body, html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* ================= Navbar ================= */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .logo span {
+      color: #00e5ff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 18px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #00e5ff;
+      transform: translateY(-2px);
+    }
+
+    /* ================= Quotes Section ================= */
+    .quotes-section {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #3f51b5, #673ab7, #2196f3, #9c27b0);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      padding: 60px 20px;
+    }
+
+    .quotes-section h2 {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 42px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+      color: #00e5ff;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .quote-box {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 25px 35px;
+      border-radius: 16px;
+      font-size: 22px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      color: #fff;
+    }
+
+    .quote-box::before {
+      content: "❝";
+      font-size: 36px;
+      color: #00e5ff;
+      margin-right: 10px;
+    }
+
+    .quote-box:hover {
+      transform: scale(1.05) translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      background-color: rgba(255,255,255,0.15);
+    }
+
+    /* ================= Animations ================= */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ================= Footer ================= */
+    footer {
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+      background: #111;
+    }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-direction: column;
+      }
+
+      .quotes-section h2 {
+        font-size: 32px;
+      }
+
+      .quote-box {
+        font-size: 18px;
+        padding: 20px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2 class="logo">Inspire<span>Me</span></h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="quotes.html">Quotes</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="quotes-section">
+    <h2>Daily Motivation Quotes</h2>
+
+    <div class="quote-box">Believe in yourself and all that you are.</div>
+    <div class="quote-box">Push yourself, because no one else is going to do it for you.</div>
+    <div class="quote-box">Great things never come from comfort zones.</div>
+    <div class="quote-box">Success doesn’t just find you. You have to go out and get it.</div>
+    <div class="quote-box">Dream bigger. Do bigger.</div>
+    <div class="quote-box">Don’t stop when you’re tired. Stop when you’re done.</div>
+    <div class="quote-box">Wake up with determination. Go to bed with satisfaction.</div>
+    <div class="quote-box">Your only limit is your mind.</div>
+    <div class="quote-box">Fall seven times and stand up eight.</div>
+    <div class="quote-box">Hustle in silence. Let your success be the noise.</div>
+    <div class="quote-box">Opportunities don’t happen. You create them.</div>
+    <div class="quote-box">Be so good they can’t ignore you.</div>
+    <div class="quote-box">Make each day your masterpiece.</div>
+    <div class="quote-box">Don’t wait for the perfect moment. Take the moment and make it perfect.</div>
+    <div class="quote-box">Life is tough but so are you.</div>
+    <div class="quote-box">Push beyond your comfort zone.</div>
+    <div class="quote-box">Take the risk or lose the chance.</div>
+    <div class="quote-box">Act as if what you do makes a difference. It does.</div>
+    <div class="quote-box">Be fearless in the pursuit of what sets your soul on fire.</div>
+    <div class="quote-box">Dream bigger than yesterday.</div>
+    <div class="quote-box">The harder you work for something, the greater you’ll feel when you achieve it.</div>
+    <div class="quote-box">Your passion is waiting for your courage to catch up.</div>
+    <div class="quote-box">Success is not for the lazy.</div>
+    <div class="quote-box">Small steps every day lead to big results.</div>
+    <div class="quote-box">Believe you can and you’re halfway there.</div>
+    <div class="quote-box">Stop doubting yourself, work hard, and make it happen.</div>
+    <div class="quote-box">Turn your dreams into plans and your plans into reality.</div>
+    <div class="quote-box">You don’t have to be great to start, but you have to start to be great.</div>
+    <div class="quote-box">Great things are done by a series of small things brought together.</div>
+    <div class="quote-box">Your future is created by what you do today, not tomorrow.</div>
+    <div class="quote-box">Do something today that your future self will thank you for.</div>
+    <div class="quote-box">Every accomplishment starts with the decision to try.</div>
+    <div class="quote-box">Doubt kills more dreams than failure ever will.</div>
+    <div class="quote-box">Strive for progress, not perfection.</div>
+    <div class="quote-box">Hard work beats talent when talent doesn’t work hard.</div>
+    <div class="quote-box">Make your life a story worth telling.</div>
+    <div class="quote-box">Success begins at the end of your comfort zone.</div>
+    <div class="quote-box">Don’t wait for opportunity. Create it.</div>
+<div class="quote-box">Failure is the condiment that gives success its flavor.</div>
+<div class="quote-box">Your limitation—it’s only your imagination.</div>
+<div class="quote-box">Push yourself because no one else is going to do it for you.</div>
+<div class="quote-box">Dream it. Wish it. Do it.</div>
+<div class="quote-box">Sometimes later becomes never. Do it now.</div>
+<div class="quote-box">Great things never come from comfort zones.</div>
+<div class="quote-box">Dream bigger. Aim higher. Work harder.</div>
+<div class="quote-box">Don’t stop when you’re tired. Stop when you’re done.</div>
+<div class="quote-box">Work hard in silence. Let success make the noise.</div>
+<div class="quote-box">Wake up with determination. Go to bed with satisfaction.</div>
+<div class="quote-box">Don’t watch the clock; do what it does. Keep going.</div>
+<div class="quote-box">The harder you work for something, the greater you’ll feel when you achieve it.</div>
+<div class="quote-box">Success is not just about making money. It’s about making a difference.</div>
+<div class="quote-box">Opportunities don’t happen. You create them.</div>
+
+
+
+  </section>
+
+  <footer>
+    © <span id="year"></span> InspireMe. All rights reserved.
+  </footer>
+
+  <script>
+    // Update footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Fade-in quotes on scroll
+    const quotes = document.querySelectorAll('.quote-box');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    quotes.forEach(q => observer.observe(q));
+  </script>
+</body>
+</html>
